@@ -291,17 +291,15 @@ def set_picture_arguments(packet):
         logger.info(f"Set device.*.picture_arguments to {arguments}.")
 
 # panorama image capture function, incomplete
-def take_panorama(packet):
+def take_panorama():
 
     start_angle = 0
     end_angle = 270
     delta_angle = 15
-
+    # amount the gimbal heading differes from the rover heading at an angle of 0
     gimbal_offset = 0
-
     rover_heading = 0
-
-    north, east, south, west = -1
+    north = east = south = west = -1 # positions of cardinal directions on panorama
 
     gimbal_command_id = packet.data[0] + 3003
 
@@ -312,15 +310,22 @@ def take_panorama(packet):
         (start_angle,90),
     )
     rovecomm_node.write(packet, False)
-
-    # wait until it is done
+    # wait until gimbal is done moving
 
     # take picture
-    target_angle = start_angle + delta_angle
+    target_pan_angle = start_angle + delta_angle
 
-    while(target_angle<= end_angle):
+    while(target_pan_angle<= end_angle):
     
         # move gimbal to target angle
+        packet = rovecomm.RoveCommPacket(
+            gimbal_command_id,
+            "h",
+            (target_pan_angle,90),
+        )
+        rovecomm_node.write(packet, False)
+        # wait until gimbal reaches target
+
         # take picture 
         # stitch images together
         # clear unnecessary images
@@ -341,7 +346,7 @@ def take_panorama(packet):
             west
 
         # update angle
-        target_angle += delta_angle
+        target_pan_angle += delta_angle
 
     # move gimbal to start angle
     packet = rovecomm.RoveCommPacket(
