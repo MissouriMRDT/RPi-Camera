@@ -301,37 +301,55 @@ def take_panorama():
     rover_heading = 0
     north = east = south = west = -1 # positions of cardinal directions on panorama
 
-    gimbal_command_id = packet.data[0] + 3003
+    gimbal_command_data_id = packet.data[0] + 3003
 
     # move gimbal to start angle
     packet = rovecomm.RoveCommPacket(
-        gimbal_command_id,
+        gimbal_command_data_id,
         "h",
         (start_angle,90),
     )
     rovecomm_node.write(packet, False)
     # wait until gimbal is done moving
 
-    # take picture
+    take_picture(
+        1,
+        0,
+        "/panoramadir",
+        manifest[config["name"]]["Telemetry"]["PictureTaken"]["dataId"],
+        config["picture_path"],
+        config["device"][index]["picture_arguments"],
+    )
+    # copy image and save as date&timepanorama.jpg
+    
     target_pan_angle = start_angle + delta_angle
 
     while(target_pan_angle<= end_angle):
     
         # move gimbal to target angle
         packet = rovecomm.RoveCommPacket(
-            gimbal_command_id,
+            gimbal_command_data_id,
             "h",
             (target_pan_angle,90),
         )
         rovecomm_node.write(packet, False)
         # wait until gimbal reaches target
 
-        # take picture 
+        take_picture(
+            1,
+            0,
+            "/panoramadir",
+            manifest[config["name"]]["Telemetry"]["PictureTaken"]["dataId"],
+            config["picture_path"],
+            config["device"][index]["picture_arguments"],
+        )
+
         # stitch images together
-        # clear unnecessary images
+
+        # remove old panorama image
 
         # determine cardinal directions if the angle is close enough
-        camera_heading = (rover_heading + target_angle + gimbal_offset + 360) % 360
+        camera_heading = (rover_heading + target_pan_angle + gimbal_offset + 360) % 360
         if( camera_heading < delta_angle / 2 or camera_heading < 360 - delta_angle / 2 ):  
             # set north equal to panorama width - 1920
             north
@@ -348,15 +366,16 @@ def take_panorama():
         # update angle
         target_pan_angle += delta_angle
 
-    # move gimbal to start angle
+    # move gimbal back to start angle
     packet = rovecomm.RoveCommPacket(
-        gimbal_command_id,
+        gimbal_command_data_id,
         "h",
         (start_angle,90),
     )
     rovecomm_node.write(packet, False)
     
     # add direction markings to image
+    # rename panorama
 
 def zmq_command_callback(packet):
     index, commands = get_index_and_array(packet.data)
