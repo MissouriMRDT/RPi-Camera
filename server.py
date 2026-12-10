@@ -303,9 +303,19 @@ def take_panorama(packet):
 
     north, east, south, west = -1
 
-    # move gimbal to start angle
-    # take picture
+    gimbal_command_id = packet.data[0] + 3003
 
+    # move gimbal to start angle
+    packet = rovecomm.RoveCommPacket(
+        gimbal_command_id,
+        "h",
+        (start_angle,90),
+    )
+    rovecomm_node.write(packet, False)
+
+    # wait until it is done
+
+    # take picture
     target_angle = start_angle + delta_angle
 
     while(target_angle<= end_angle):
@@ -333,6 +343,14 @@ def take_panorama(packet):
         # update angle
         target_angle += delta_angle
 
+    # move gimbal to start angle
+    packet = rovecomm.RoveCommPacket(
+        gimbal_command_id,
+        "h",
+        (start_angle,90),
+    )
+    rovecomm_node.write(packet, False)
+    
     # add direction markings to image
 
 def zmq_command_callback(packet):
