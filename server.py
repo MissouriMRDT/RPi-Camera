@@ -290,6 +290,50 @@ def set_picture_arguments(packet):
             device["picture_arguments"] = list(arguments)
         logger.info(f"Set device.*.picture_arguments to {arguments}.")
 
+# panorama image capture function, incomplete
+def take_panorama(packet):
+
+    start_angle = 0
+    end_angle = 270
+    delta_angle = 15
+
+    gimbal_offset = 0
+
+    rover_heading = 0
+
+    north, east, south, west = -1
+
+    # move gimbal to start angle
+    # take picture
+
+    target_angle = start_angle + delta_angle
+
+    while(target_angle<= end_angle):
+    
+        # move gimbal to target angle
+        # take picture 
+        # stitch images together
+        # clear unnecessary images
+
+        # determine cardinal directions if the angle is close enough
+        camera_heading = (rover_heading + target_angle + gimbal_offset + 360) % 360
+        if( camera_heading < delta_angle / 2 or camera_heading < 360 - delta_angle / 2 ):  
+            # set north equal to panorama width - 1920
+            north
+        elif( camera_heading < 90 + delta_angle / 2 and camera_heading > 90 - delta_angle / 2 ):
+            # set east equal to panorama width - 1920
+            east
+        elif( camera_heading < 180 + delta_angle / 2 and camera_heading > 180 - delta_angle / 2 ):
+            # set south equal to panorama width - 1920
+            south
+        elif( camera_heading < 270 + delta_angle / 2 and camera_heading > 270 - delta_angle / 2 ):
+            # set west equal to panorama width - 1920
+            west
+
+        # update angle
+        target_angle += delta_angle
+
+    # add direction markings to image
 
 def zmq_command_callback(packet):
     index, commands = get_index_and_array(packet.data)
