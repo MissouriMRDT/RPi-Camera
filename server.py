@@ -85,8 +85,8 @@ def get_devices():
                 if search_id == found_id:
                     devices[index] = found_file
         logger.log("DEVICES ARR: " + str(devices))
-    except Exception:
-        logger.warning("Failed to get devices." + str(Exception))
+    except Exception as ex:
+        logger.warning("Failed to get devices: " + str(ex))
         devices = [None for _ in range(len(config["device"]))]
     return devices
 
