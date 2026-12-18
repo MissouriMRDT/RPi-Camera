@@ -75,7 +75,7 @@ def get_devices():
     try:
         output = subprocess.run(
             ["v4l2-ctl", "--list-devices"],
-            capture_output=True,
+            stdout=subprocess.PIPE,
             timeout=10,
             encoding="utf_8",
         ).stdout
