@@ -76,31 +76,31 @@ picture_arguments = [
 # id = Related to usb port, corresponds to id in parentheses in `v4l2-ctl --list-devices` e.g., "usb-xhci-hcd.0-2"
 # port = Output port, e.g., 8100
 [[device]]
-id = "todo"
+id = "usb-0004:03:00.0-1"
 port = 8100
 
 [[device]]
-id = "todo"
+id = "usb-0004:05:00.0-1"
 port = 8200
 
 [[device]]
-id = "todo"
+id = "usb-0004:06:00.0-1"
 port = 8300
 
 [[device]]
-id = "todo"
+id = "usb-0005:03:00.0-1"
 port = 8400
 
 [[device]]
-id = "todo"
+id = "usb-0005:05:00.0-1"
 port = 8500
 
 [[device]]
-id = "todo"
+id = "usb-0005:06:00.0-1"
 port = 8600
 
 [[device]]
-id = "todo"
+id = "usb-0005:04:00.0-1"
 port = 8700
 
 [[device]]
