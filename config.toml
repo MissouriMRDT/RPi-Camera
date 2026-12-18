@@ -1,7 +1,7 @@
 name = "Camera1"                  # This device's name in the RoveComm manifest
 ip = "192.168.100.10"             # Output ip
 auto_restart = 5                  # Automatically restart this many seconds after the last restart
-binary_path = "/bin/gst-launch"
+binary_path = "/bin/gst-launch-1.0"
 picture_path = "/bin/fswebcam"
 picture_dir = "/home/pi/pictures" # Picture output directory
 # Arguments for the camera streaming binary
