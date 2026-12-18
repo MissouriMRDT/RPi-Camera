@@ -3,11 +3,16 @@ import subprocess
 import time
 import os
 import RoveComm_Python.rovecomm as rovecomm
-import tomllib
 import threading
 import logging
 import re
 import zmq
+
+# Python 3.6 does not support tomllib so we try an alternate package
+try:
+    import tomllib
+except ModuleNotFoundError:
+    import tomli as tomllib
 
 logger = logging.getLogger()
 logger.setLevel(logging.DEBUG)
