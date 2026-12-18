@@ -538,6 +538,7 @@ while True:
             "Telemetry",
             "AvailableCameras",
             (connected, streaming),
+            ip=config["ip"]
         ),
         False,
     )
@@ -547,6 +548,7 @@ while True:
             "Telemetry",
             "Utilization",
             utilization,
+            ip=config["ip"]
         )
     )
     time.sleep(1)
