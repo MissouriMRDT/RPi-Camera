@@ -431,7 +431,7 @@ try:
     )
     # TODO update rovecomm manifest to remove ffmpeg references
     rovecomm_node.set_callback(
-        camera_commands["SetStreamArguments"]["dataId"],
+        camera_commands["SetFFMPEGArguments"]["dataId"],
         set_stream_arguments,
     )
     rovecomm_node.set_callback(
