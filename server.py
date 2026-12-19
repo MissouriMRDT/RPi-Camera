@@ -121,7 +121,7 @@ def start_stream(index):
         ("$port", str(device_config["port"])),
         ("$now", time.strftime("%Y%m%d_%H%M%S")),
     ]
-    arguments = ["taskset", "--cpu-list", str(index % 4), config["binary_path"]]
+    arguments = ["taskset", "--cpu-list", str(index % 6), config["binary_path"]]
     for argument in device_config["binary_arguments"]:
         for sub in substitutions:
             argument = argument.replace(sub[0], sub[1])
